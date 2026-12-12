@@ -16,7 +16,8 @@ of these releases without an Ubuntu Pro subscription, `apt` will not bring you t
 | [16.04 xenial](xenial/) | `2.23-0ubuntu11.3` | `2.23-0ubuntu11.3+local1` | 56 |
 
 Package names, sonames and packaging are Ubuntu's own, so the packages upgrade the installed ones in place. An ESM
-update (a higher Ubuntu revision) supersedes them. Installing: [INSTALL.md](INSTALL.md).
+update (a higher Ubuntu revision) supersedes them. Installing: [INSTALL.md](INSTALL.md). Website, with a page per
+CVE: <https://macskas.github.io/glibc-ubuntu-legacy/>.
 
 ## Contents
 
