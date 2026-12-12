@@ -1,0 +1,25 @@
+From ef202e530c2384d6a47951ed1c6b63ed945e462f Mon Sep 17 00:00:00 2001
+From: Paul Eggert <eggert@cs.ucla.edu>
+Date: Wed, 5 Sep 2018 23:57:08 -0700
+Subject: [PATCH] regex: fix storage-exhaustion error
+
+[BZ #18040]
+* posix/regexec.c (get_subexp):
+Do not continue if storage is exhausted.
+Origin: upstream glibc ef202e530c (2.28, gnulib sync)
+Last-Update: 2026-12-11
+Note: no CVE; get_subexp ignored an extend_buffers failure, so transit_state_bkref indexed past state_log (SIGSEGV after allocation failure, seen with the fault-injection check)
+---
+diff --git a/posix/regexec.c b/posix/regexec.c
+index e1d788b3..cfae4c98 100644
+--- a/posix/regexec.c
++++ b/posix/regexec.c
+@@ -2761,6 +2761,8 @@ get_subexp (re_match_context_t *mctx, int bkref_node, int bkref_str_idx)
+ 				bkref_str_idx);
+ 	  if (err == REG_NOMATCH)
+ 	    continue;
++	  if (__glibc_unlikely (err != REG_NOERROR))
++	    return err;
+ 	}
+     }
+   return REG_NOERROR;

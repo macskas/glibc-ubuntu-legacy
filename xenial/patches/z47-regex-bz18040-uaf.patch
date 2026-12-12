@@ -1,0 +1,30 @@
+From 077caf61d867d4cab49b5aa42da1611868596fe7 Mon Sep 17 00:00:00 2001
+From: Assaf Gordon <assafgordon@gmail.com>
+Date: Wed, 5 Sep 2018 23:25:07 -0700
+Subject: [PATCH] regex: fix heap-use-after-free error
+
+[BZ #18040]
+Problem reported by Saito Takaaki <tails.saito@gmail.com> in
+https://debbugs.gnu.org/32592
+Call stack get_subexp->get_subexp_sub->clean_state_log_if_needed may
+call extend_buffers which reallocates the re_string_t internal buffer.
+Local variable 'buf' was not updated in such case, resulting in
+use-after-free.
+* posix/regexec.c (get_subexp): Update 'buf' after call to
+get_subexp_sub.
+Origin: upstream, https://sourceware.org/git/?p=glibc.git;a=commit;h=077caf61d867d4cab49b5aa42da1611868596fe7
+Last-Update: 2026-12-11
+Note: backported to glibc 2.23-0ubuntu11.3; regression tests, test Makefile entries, NEWS and ChangeLog dropped
+---
+diff --git a/posix/regexec.c b/posix/regexec.c
+index b60216af..6efdd0dc 100644
+--- a/posix/regexec.c
++++ b/posix/regexec.c
+@@ -2809,6 +2809,7 @@ get_subexp (re_match_context_t *mctx, int bkref_node, int bkref_str_idx)
+ 	    return REG_ESPACE;
+ 	  err = get_subexp_sub (mctx, sub_top, sub_last, bkref_node,
+ 				bkref_str_idx);
++	  buf = (const char *) re_string_get_buffer (&mctx->input);
+ 	  if (err == REG_NOMATCH)
+ 	    continue;
+ 	}

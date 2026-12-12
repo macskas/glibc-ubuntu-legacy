@@ -1,0 +1,31 @@
+From 172eaf4cbbe37483a76addf9003018551858a48a Mon Sep 17 00:00:00 2001
+From: DJ Delorie <dj@redhat.com>
+Date: Mon, 25 Sep 2017 19:43:09 -0400
+Subject: nscd: Release read lock after resetting timeout.
+
+	[BZ #22161]
+	* nscd/netgroupcache.c (addinnetgrX): Release read lock after
+	resetting timeout.
+
+Reviewed-by: Jonathan Nieder <jrnieder@gmail.com>
+Reviewed-by: Andreas Schwab <schwab@suse.de>
+
+A lock is held by mempool_allocate() when CACHEABLE is true; we
+must release this lock if we exit early.
+Origin: Debian stretch ELTS glibc 2.24-11+deb9u8, debian/patches/all/git-0005-nscd-Release-read-lock-after-resetting-timeout.patch, https://deb.freexian.com/extended-lts/pool/main/g/glibc/
+Last-Update: 2026-12-11
+Note: backported to glibc 2.23-0ubuntu11.3; regression tests, test Makefile entries, NEWS and ChangeLog dropped; prerequisite of the CVE-2024-33601/33602 fix
+---
+diff --git a/nscd/netgroupcache.c b/nscd/netgroupcache.c
+index 394e892d..ad13a968 100644
+--- a/nscd/netgroupcache.c
++++ b/nscd/netgroupcache.c
+@@ -558,6 +558,8 @@ addinnetgrX (struct database_dyn *db, int fd, request_header *req,
+       dh->timeout = timeout;
+       dh->ttl = dataset->head.ttl;
+       ++dh->nreloads;
++      if (cacheable)
++        pthread_rwlock_unlock (&db->lock);
+       return timeout;
+     }
+ 

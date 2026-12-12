@@ -1,0 +1,25 @@
+From ef202e530c2384d6a47951ed1c6b63ed945e462f Mon Sep 17 00:00:00 2001
+From: Paul Eggert <eggert@cs.ucla.edu>
+Date: Wed, 5 Sep 2018 23:57:08 -0700
+Subject: [PATCH] regex: fix storage-exhaustion error
+
+[BZ #18040]
+* posix/regexec.c (get_subexp):
+Do not continue if storage is exhausted.
+Origin: upstream, https://sourceware.org/git/?p=glibc.git;a=commit;h=ef202e530c2384d6a47951ed1c6b63ed945e462f
+Last-Update: 2026-12-11
+Note: backported to glibc 2.23-0ubuntu11.3; regression tests, test Makefile entries, NEWS and ChangeLog dropped
+---
+diff --git a/posix/regexec.c b/posix/regexec.c
+index 6efdd0dc..2079e2c1 100644
+--- a/posix/regexec.c
++++ b/posix/regexec.c
+@@ -2812,6 +2812,8 @@ get_subexp (re_match_context_t *mctx, int bkref_node, int bkref_str_idx)
+ 	  buf = (const char *) re_string_get_buffer (&mctx->input);
+ 	  if (err == REG_NOMATCH)
+ 	    continue;
++	  if (__glibc_unlikely (err != REG_NOERROR))
++	    return err;
+ 	}
+     }
+   return REG_NOERROR;
