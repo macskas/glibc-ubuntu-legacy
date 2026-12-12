@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glibc security updates for Ubuntu 16.04, 18.04 and 20.04 without Ubuntu Pro</title>
+<meta name="description" content="Security updates for glibc (libc6) on Ubuntu 16.04 xenial, 18.04 bionic and 20.04 focal without Ubuntu Pro / ESM: USN-9730-1 and later glibc CVEs backported, signed ready-to-install .deb packages.">
+<link rel="canonical" href="https://macskas.github.io/glibc-ubuntu-legacy/">
+<meta property="og:title" content="glibc security updates for Ubuntu 16.04, 18.04 and 20.04 without Ubuntu Pro">
+<meta property="og:description" content="Security updates for glibc (libc6) on Ubuntu 16.04 xenial, 18.04 bionic and 20.04 focal without Ubuntu Pro / ESM: USN-9730-1 and later glibc CVEs backported, signed ready-to-install .deb packages.">
+<meta property="og:url" content="https://macskas.github.io/glibc-ubuntu-legacy/">
+<meta property="og:type" content="website">
+<style>body{max-width:62rem;margin:0 auto;padding:1rem 1.2rem 3rem;font:16px/1.55 system-ui,sans-serif;color:#1b1f23}
+a{color:#0b5cad}code{background:#f2f4f7;padding:.1em .3em;border-radius:3px;font-size:.92em}
+pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95em}th,td{border:1px solid #d0d7de;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#f6f8fa}nav{font-size:.95em;margin-bottom:1rem;border-bottom:1px solid #d0d7de;padding-bottom:.5rem}nav a{margin-right:1rem}
+footer{margin-top:3rem;font-size:.85em;color:#57606a}h1{font-size:1.7rem;line-height:1.25}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "glibc-ubuntu-legacy", "description": "Security updates for glibc (libc6) on Ubuntu 16.04 xenial, 18.04 bionic and 20.04 focal without Ubuntu Pro / ESM: USN-9730-1 and later glibc CVEs backported, signed ready-to-install .deb packages.", "codeRepository": "https://github.com/macskas/glibc-ubuntu-legacy", "url": "https://macskas.github.io/glibc-ubuntu-legacy/", "programmingLanguage": "C", "license": "https://spdx.org/licenses/LGPL-2.1-or-later.html", "keywords": ["glibc", "libc6", "Ubuntu 16.04", "Ubuntu 18.04", "Ubuntu 20.04", "xenial", "bionic", "focal", "USN-9730-1", "security update", "ESM", "Ubuntu Pro", "CVE-2016-10228", "CVE-2017-12132", "CVE-2019-25013", "CVE-2020-27618", "CVE-2021-27645", "CVE-2021-3326", "CVE-2021-35942", "CVE-2021-3999", "CVE-2022-23218", "CVE-2022-23219", "CVE-2023-4806", "CVE-2023-4813", "CVE-2024-2961", "CVE-2024-33599", "CVE-2024-33600", "CVE-2024-33601", "CVE-2024-33602", "CVE-2025-0395", "CVE-2025-15281", "CVE-2025-4802", "CVE-2025-8058", "CVE-2026-0861", "CVE-2026-0915", "CVE-2026-100290", "CVE-2026-115819", "CVE-2026-121757", "CVE-2026-121758", "CVE-2026-122054", "CVE-2026-124024", "CVE-2026-126765", "CVE-2026-136270", "CVE-2026-145112", "CVE-2026-146837", "CVE-2026-146838", "CVE-2026-18374", "CVE-2026-19542", "CVE-2026-4046", "CVE-2026-5435", "CVE-2026-5450", "CVE-2026-5928", "CVE-2026-6238", "CVE-2026-6368", "CVE-2026-6791", "CVE-2026-77117", "CVE-2026-80489", "CVE-2026-84243", "CVE-2026-8674", "CVE-2026-86805", "CVE-2026-89092", "CVE-2026-95818", "CVE-2026-97399"], "targetProduct": {"@type": "SoftwareApplication", "name": "GNU C Library (glibc)", "operatingSystem": "Ubuntu 16.04, 18.04, 20.04"}}</script>
+</head>
+<body>
+<nav><a href="./">Overview</a><a href="install.html">Install</a><a href="focal.html">20.04 focal</a><a href="bionic.html">18.04 bionic</a><a href="xenial.html">16.04 xenial</a><a href="https://github.com/macskas/glibc-ubuntu-legacy">GitHub</a><a href="https://github.com/macskas/glibc-ubuntu-legacy/releases">Downloads</a></nav>
+<main>
+<h1>glibc security updates for Ubuntu 16.04, 18.04 and 20.04</h1>
+<p>Patched <code>libc6</code> / glibc packages for Ubuntu 16.04 (xenial), 18.04 (bionic) and 20.04 (focal) that no longer get
+glibc fixes without Ubuntu Pro (ESM). Ready-to-install <code>.deb</code> files, the patches, and where each one comes from.</p>
+<p>The public archives of these releases stop at the versions below, and several 2026 glibc advisories (USN-9730-1
+and later) were fixed by Ubuntu for 22.04 and newer only. This repository takes the last public glibc of each
+release unchanged and adds the security fixes that Ubuntu's CVE tracker lists as missing there, each taken from
+an existing fix (upstream glibc, Ubuntu 22.04, Debian ELTS, RHEL 8) and backported where needed. If you run one
+of these releases without an Ubuntu Pro subscription, <code>apt</code> will not bring you these fixes.</p>
+<table>
+<thead>
+<tr>
+<th>Release</th>
+<th>Base (last public)</th>
+<th>This build</th>
+<th>Patches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="focal.html">20.04 focal</a></td>
+<td><code>2.31-0ubuntu9.18</code></td>
+<td><code>2.31-0ubuntu9.18+local1</code></td>
+<td>34</td>
+</tr>
+<tr>
+<td><a href="bionic.html">18.04 bionic</a></td>
+<td><code>2.27-3ubuntu1.6</code></td>
+<td><code>2.27-3ubuntu1.6+local1</code></td>
+<td>49</td>
+</tr>
+<tr>
+<td><a href="xenial.html">16.04 xenial</a></td>
+<td><code>2.23-0ubuntu11.3</code></td>
+<td><code>2.23-0ubuntu11.3+local1</code></td>
+<td>56</td>
+</tr>
+</tbody>
+</table>
+<p>Package names, sonames and packaging are Ubuntu's own, so the packages upgrade the installed ones in place. An ESM
+update (a higher Ubuntu revision) supersedes them. Installing: <a href="install.html">INSTALL.md</a>.</p>
+<h2>Contents</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;release&gt;/README.md</code></td>
+<td>every patch with the CVE it fixes, where it comes from, and whether it had to be adapted</td>
+</tr>
+<tr>
+<td><code>&lt;release&gt;/patches/</code>, <code>&lt;release&gt;/series</code></td>
+<td>the patches, in the order they are applied</td>
+</tr>
+<tr>
+<td><code>&lt;release&gt;/SHA256SUMS.src</code></td>
+<td>checksums of Ubuntu's source package the build starts from</td>
+</tr>
+<tr>
+<td>Releases</td>
+<td><code>&lt;release&gt;-&lt;date&gt;</code>: the binary packages, the full source package (<code>.dsc</code>, <code>.orig.tar.xz</code>, <code>.debian.tar.xz</code>), <code>SHA256SUMS</code> and its signature</td>
+</tr>
+</tbody>
+</table>
+<h2>Covered CVEs</h2>
+<p>Source of the list: <a href="https://git.launchpad.net/ubuntu-cve-tracker">ubuntu-cve-tracker</a> (checked 2026-12-11),
+every glibc CVE whose state for xenial, bionic or focal is ESM-only, <code>needed</code>, <code>needs-triage</code> or <code>deferred</code>.
+Ubuntu's <code>negligible</code> and <code>ignored</code> ones are not included. ✅ patched here, (public) already fixed in the base
+package, n/a code not present in that version, ❌ open.</p>
+<table>
+<thead>
+<tr>
+<th>CVE</th>
+<th>16.04</th>
+<th>18.04</th>
+<th>20.04</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="cve/CVE-2016-10228.html">CVE-2016-10228</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2017-12132.html">CVE-2017-12132</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2019-25013.html">CVE-2019-25013</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2020-27618.html">CVE-2020-27618</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2021-3326.html">CVE-2021-3326</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2021-3999.html">CVE-2021-3999</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2021-27645.html">CVE-2021-27645</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2021-35942.html">CVE-2021-35942</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2022-23218.html">CVE-2022-23218</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2022-23219.html">CVE-2022-23219</a></td>
+<td>✅</td>
+<td>(public)</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2023-4806.html">CVE-2023-4806</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2023-4813.html">CVE-2023-4813</a></td>
+<td>❌</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2024-2961.html">CVE-2024-2961</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2024-33599.html">CVE-2024-33599</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2024-33600.html">CVE-2024-33600</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2024-33601.html">CVE-2024-33601</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2024-33602.html">CVE-2024-33602</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2025-0395.html">CVE-2025-0395</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2025-4802.html">CVE-2025-4802</a></td>
+<td>n/a</td>
+<td>✅</td>
+<td>(public)</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2025-8058.html">CVE-2025-8058</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2025-15281.html">CVE-2025-15281</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-0861.html">CVE-2026-0861</a></td>
+<td>n/a</td>
+<td>n/a</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-0915.html">CVE-2026-0915</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-4046.html">CVE-2026-4046</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-5435.html">CVE-2026-5435</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-5450.html">CVE-2026-5450</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-5928.html">CVE-2026-5928</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-6238.html">CVE-2026-6238</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-6368.html">CVE-2026-6368</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-6791.html">CVE-2026-6791</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-8674.html">CVE-2026-8674</a></td>
+<td>n/a</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-18374.html">CVE-2026-18374</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-19542.html">CVE-2026-19542</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-77117.html">CVE-2026-77117</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-80489.html">CVE-2026-80489</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-84243.html">CVE-2026-84243</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-86805.html">CVE-2026-86805</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-89092.html">CVE-2026-89092</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-95818.html">CVE-2026-95818</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-97399.html">CVE-2026-97399</a></td>
+<td>n/a</td>
+<td>n/a</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-100290.html">CVE-2026-100290</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-115819.html">CVE-2026-115819</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-121757.html">CVE-2026-121757</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-121758.html">CVE-2026-121758</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-122054.html">CVE-2026-122054</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-124024.html">CVE-2026-124024</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-126765.html">CVE-2026-126765</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-136270.html">CVE-2026-136270</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-145112.html">CVE-2026-145112</a></td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-146837.html">CVE-2026-146837</a></td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><a href="cve/CVE-2026-146838.html">CVE-2026-146838</a></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>Open:</p>
+<ul>
+<li>CVE-2023-4813 on 16.04 (low): only reachable with a <code>gethostbyname4_r</code> NSS module and <code>[SUCCESS=continue]</code> in
+  the <code>hosts</code> line of <code>nsswitch.conf</code>, which is not the default. The existing fixes rewrite getaddrinfo's
+  memory handling on top of 2.26+ code; they were not rewritten for 2.23. Avoid <code>SUCCESS=continue</code> in <code>hosts</code>.</li>
+<li>CVE-2026-145112 (low) and CVE-2026-146837: no upstream fix yet. They will be added once there is one.</li>
+</ul>
+<p>Also patched, without a CVE: upstream regex fixes for crashes after a failed memory allocation (bug 34949,
+BZ 18040, BZ 24844, bug 25149 where present), and the nscd changes the CVE-2024-336xx fixes depend on (BZ 23178,
+23520, 27462, 22342, read lock).</p>
+<h2>Where the patches come from</h2>
+<p>Nearest glibc version first. Each patch keeps its original header and gets <code>Origin:</code>, <code>Last-Update:</code> and, when
+it had to be changed, a <code>Note:</code> line. Only code is taken: new regression tests, test data, test Makefile
+entries, NEWS and ChangeLog hunks are left out.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19</a></td>
+<td>USN-9730-1 and the other 2026 CVEs that have no older backport</td>
+</tr>
+<tr>
+<td><a href="https://deb.freexian.com/extended-lts/pool/main/g/glibc/">Debian ELTS</a> stretch 2.24, buster 2.28, bullseye 2.31</td>
+<td>2016–2025 CVEs for 16.04 (stretch), 2024–2025 for 18.04 (buster), the ESM-only set for 20.04 (bullseye)</td>
+</tr>
+<tr>
+<td><a href="https://git.almalinux.org/rpms/glibc">RHEL 8 glibc 2.28</a> (AlmaLinux <code>c8</code>)</td>
+<td>2.28 backports Debian does not have: CVE-2023-4806/4813, CVE-2025-8058/15281, CVE-2026-0915/5435/5450/5928/6238</td>
+</tr>
+<tr>
+<td><a href="https://sourceware.org/git/glibc.git">upstream glibc</a></td>
+<td>release branches and master commits named in each patch header</td>
+</tr>
+</tbody>
+</table>
+<p>On 16.04 and 18.04 some fixes needed larger changes to fit the older code: getaddrinfo (CVE-2023-4806, and
+CVE-2023-4813 on 18.04), ld.so path handling (CVE-2026-86805/95818), <code>wordexp</code> (CVE-2026-6791), <code>tsearch</code>
+(CVE-2026-19542), nscd (CVE-2024-336xx with prerequisites, CVE-2026-89092). Their <code>Note:</code> lines say what was
+changed.</p>
+<h2>Building it yourself</h2>
+<p>On the release itself (or in its container, e.g. <code>ubuntu:20.04</code>), with <code>deb-src</code> lines enabled:</p>
+<pre><code class="language-bash">R=focal V=2.31-0ubuntu9.18          # bionic 2.27-3ubuntu1.6, xenial 2.23-0ubuntu11.3
+apt-get install build-essential devscripts quilt equivs
+apt-get source glibc=$V
+sha256sum -c $R/SHA256SUMS.src
+cd glibc-*/
+for p in $(cat ../$R/series); do
+  cp ../$R/patches/$p debian/patches/ &amp;&amp; echo $p &gt;&gt; debian/patches/series
+done
+QUILT_PATCHES=debian/patches quilt push -a
+dch -v $V+local1 -D $R --force-distribution &quot;Security fixes, see https://github.com/macskas/glibc-ubuntu-legacy&quot;
+mk-build-deps -i -r debian/control
+dpkg-buildpackage -us -uc -b
+</code></pre>
+<p>The build runs glibc's own test suite. In a container a few tests fail for reasons unrelated to the patches
+(<code>tst-personality</code> and <code>tst-clock2</code> need permissions a container does not have; on a much newer host kernel
+<code>tst-preadvwritev2</code>, <code>tst-preadvwritev64v2</code> and <code>tst-minsigstksz-1/-2</code> fail too), and Ubuntu's packaging stops
+the build on any unexpected failure. Check the failures, then rebuild with <code>DEB_BUILD_OPTIONS=nocheck</code>.</p>
+<h2>Testing</h2>
+<p>Each release was built with glibc's full test suite; the only new failures were the container and kernel ones
+above, none in patched code. On top of that, each fixed CVE has a check that looks for the faulty behaviour
+directly (without exploiting it): on Ubuntu's stock packages every check reports the bug on all three releases,
+on these packages none does. Smoke checks after installing: iconv, <code>grep -E</code>, shell globbing, <code>locale-gen</code> and
+a program in a generated UTF-8 locale, NSS lookups (<code>getent</code>), apt.</p>
+<p>These packages are not affiliated with Canonical or the glibc project. They come with no warranty; read the
+patches before relying on them.</p>
+<h2>License</h2>
+<p>glibc and the patches are under glibc's licenses (LGPL-2.1-or-later for the library, see <code>COPYING*</code> in the
+source package); each patch keeps its author. Everything else in this repository (READMEs, install
+instructions): <a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/LICENSE">MIT</a>.</p>
+
+</main>
+<footer>glibc-ubuntu-legacy · not affiliated with Canonical or the glibc project · source: <a href="https://github.com/macskas/glibc-ubuntu-legacy">https://github.com/macskas/glibc-ubuntu-legacy</a> · updated 2026-12-12</footer>
+</body>
+</html>

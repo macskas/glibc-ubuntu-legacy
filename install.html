@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install patched glibc on Ubuntu 16.04 / 18.04 / 20.04</title>
+<meta name="description" content="Copy-paste steps to upgrade glibc (libc6) on Ubuntu xenial, bionic or focal from signed packages, and to roll back.">
+<link rel="canonical" href="https://macskas.github.io/glibc-ubuntu-legacy/install.html">
+<meta property="og:title" content="Install patched glibc on Ubuntu 16.04 / 18.04 / 20.04">
+<meta property="og:description" content="Copy-paste steps to upgrade glibc (libc6) on Ubuntu xenial, bionic or focal from signed packages, and to roll back.">
+<meta property="og:url" content="https://macskas.github.io/glibc-ubuntu-legacy/install.html">
+<meta property="og:type" content="website">
+<style>body{max-width:62rem;margin:0 auto;padding:1rem 1.2rem 3rem;font:16px/1.55 system-ui,sans-serif;color:#1b1f23}
+a{color:#0b5cad}code{background:#f2f4f7;padding:.1em .3em;border-radius:3px;font-size:.92em}
+pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95em}th,td{border:1px solid #d0d7de;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#f6f8fa}nav{font-size:.95em;margin-bottom:1rem;border-bottom:1px solid #d0d7de;padding-bottom:.5rem}nav a{margin-right:1rem}
+footer{margin-top:3rem;font-size:.85em;color:#57606a}h1{font-size:1.7rem;line-height:1.25}</style>
+
+</head>
+<body>
+<nav><a href="./">Overview</a><a href="install.html">Install</a><a href="focal.html">20.04 focal</a><a href="bionic.html">18.04 bionic</a><a href="xenial.html">16.04 xenial</a><a href="https://github.com/macskas/glibc-ubuntu-legacy">GitHub</a><a href="https://github.com/macskas/glibc-ubuntu-legacy/releases">Downloads</a></nav>
+<main>
+<h1>Install</h1>
+<p>Paste the blocks into a root shell (<code>sudo -i</code>) on the host. <code>TAG</code> is the newest
+release for the host's Ubuntu version (<code>focal-&lt;date&gt;</code>, <code>bionic-&lt;date&gt;</code> or <code>xenial-&lt;date&gt;</code>).</p>
+<pre><code class="language-bash">. /etc/os-release &amp;&amp; echo $VERSION_CODENAME     # focal, bionic or xenial
+TAG=$VERSION_CODENAME-YYYY-MM-DD
+REL=https://github.com/macskas/glibc-ubuntu-legacy/releases/download/$TAG
+mkdir -p /root/debs/$TAG &amp;&amp; cd /root/debs/$TAG
+curl -fsSL https://github.com/macskas.gpg | gpg --import
+curl -fsSLO &quot;$REL/SHA256SUMS&quot; &amp;&amp; curl -fsSLO &quot;$REL/SHA256SUMS.asc&quot;
+gpg --verify SHA256SUMS.asc SHA256SUMS
+
+dpkg-query -W -f='${Status} ${Package}\n' | awk '$1 == &quot;install&quot; &amp;&amp; $3 == &quot;installed&quot; {print $4}' &gt; installed
+
+fetch() {
+  awk 'NR == FNR {want[$1]; next} {n = $2; sub(/_.*/, &quot;&quot;, n)} n in want &amp;&amp; $2 ~ /\.deb$/ {print $2}' - SHA256SUMS |
+  while read -r f; do
+    [ -f &quot;$f&quot; ] || curl -fsSLO &quot;$REL/$f&quot; || return 1
+    grep &quot;  $f\$&quot; SHA256SUMS | sha256sum -c --quiet - &gt;&amp;2 || return 1
+    echo &quot;./$f&quot;
+  done
+}
+</code></pre>
+<p><code>gpg --verify</code> has to print <code>Good signature</code> with the fingerprint from <a href="security.html">SECURITY.md</a>; otherwise
+stop. <code>installed</code> lists the installed packages (the <code>ii</code> lines of <code>dpkg -l</code>; held packages are left out).
+<code>fetch</code> reads package names, downloads the debs of the release with those names, checks them against
+<code>SHA256SUMS</code> and prints their paths. A failed download or checksum prints nothing, so the install line after it
+does nothing.</p>
+<h2>Upgrade</h2>
+<p>Upgrades every installed glibc package in one step (they depend on each other's exact version) and installs
+nothing new:</p>
+<pre><code class="language-bash">L=$(fetch &lt; installed) &amp;&amp; echo &quot;$L&quot; &amp;&amp; apt-get install --no-install-recommends $L
+reboot
+</code></pre>
+<p>Check the printed list before answering apt. Until the reboot, running programs keep the old libc;
+<code>needrestart</code> (or <code>checkrestart</code>) lists them if a reboot has to wait. Run the same lines again for a newer
+release.</p>
+<h2>Back to Ubuntu's glibc</h2>
+<pre><code class="language-bash">case $VERSION_CODENAME in focal) V=2.31-0ubuntu9.18 ;; bionic) V=2.27-3ubuntu1.6 ;; xenial) V=2.23-0ubuntu11.3 ;; esac
+apt-get install --allow-downgrades $(dpkg-query -W -f='${Package} ${Version}\n' | awk -v v=$V '$2 == v&quot;+local1&quot; {print $1&quot;=&quot;v}')
+reboot
+</code></pre>
+<p>Ubuntu's version must still be downloadable from the host's configured archive (it is, unless the mirror was
+changed).</p>
+
+</main>
+<footer>glibc-ubuntu-legacy · not affiliated with Canonical or the glibc project · source: <a href="https://github.com/macskas/glibc-ubuntu-legacy">https://github.com/macskas/glibc-ubuntu-legacy</a> · updated 2026-12-12</footer>
+</body>
+</html>

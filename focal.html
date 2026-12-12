@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glibc security update for Ubuntu 20.04 focal (libc6) without ESM</title>
+<meta name="description" content="Patched glibc (libc6) for Ubuntu 20.04 focal: every security patch, where it comes from, and signed .deb downloads.">
+<link rel="canonical" href="https://macskas.github.io/glibc-ubuntu-legacy/focal.html">
+<meta property="og:title" content="glibc security update for Ubuntu 20.04 focal (libc6) without ESM">
+<meta property="og:description" content="Patched glibc (libc6) for Ubuntu 20.04 focal: every security patch, where it comes from, and signed .deb downloads.">
+<meta property="og:url" content="https://macskas.github.io/glibc-ubuntu-legacy/focal.html">
+<meta property="og:type" content="website">
+<style>body{max-width:62rem;margin:0 auto;padding:1rem 1.2rem 3rem;font:16px/1.55 system-ui,sans-serif;color:#1b1f23}
+a{color:#0b5cad}code{background:#f2f4f7;padding:.1em .3em;border-radius:3px;font-size:.92em}
+pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}pre code{background:none;padding:0}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95em}th,td{border:1px solid #d0d7de;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#f6f8fa}nav{font-size:.95em;margin-bottom:1rem;border-bottom:1px solid #d0d7de;padding-bottom:.5rem}nav a{margin-right:1rem}
+footer{margin-top:3rem;font-size:.85em;color:#57606a}h1{font-size:1.7rem;line-height:1.25}</style>
+
+</head>
+<body>
+<nav><a href="./">Overview</a><a href="install.html">Install</a><a href="focal.html">20.04 focal</a><a href="bionic.html">18.04 bionic</a><a href="xenial.html">16.04 xenial</a><a href="https://github.com/macskas/glibc-ubuntu-legacy">GitHub</a><a href="https://github.com/macskas/glibc-ubuntu-legacy/releases">Downloads</a></nav>
+<main>
+<h1>Ubuntu 20.04 (focal): glibc 2.31-0ubuntu9.18+local1</h1>
+<p>Base: Ubuntu's last public glibc for focal, <code>2.31-0ubuntu9.18</code> (<code>apt-get source glibc=2.31-0ubuntu9.18</code>, checksums in
+<a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/SHA256SUMS.src"><code>SHA256SUMS.src</code></a>). Everything in it is left as it is; the 34 patches below are added
+after Ubuntu's own series, in the order of <a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/series"><code>series</code></a>.</p>
+<p>Each patch keeps the header of where it came from, plus <code>Origin:</code> and <code>Last-Update:</code> lines. "Adapted" means the
+code had to be changed to fit this glibc version; the patch's <code>Note:</code> line says how.</p>
+<table>
+<thead>
+<tr>
+<th>Patch</th>
+<th>Fixes</th>
+<th>Origin</th>
+<th>Adapted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/CVE-2026-100290.patch"><code>CVE-2026-100290.patch</code></a></td>
+<td><a href="cve/CVE-2026-100290.html">CVE-2026-100290</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu glibc 2.35-0ubuntu3.19 (USN-9730-1), debian/patches/CVE-2026-100290.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/CVE-2026-115819.patch"><code>CVE-2026-115819.patch</code></a></td>
+<td><a href="cve/CVE-2026-115819.html">CVE-2026-115819</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu glibc 2.35-0ubuntu3.19 (USN-9730-1), debian/patches/CVE-2026-115819.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/CVE-2026-121758.patch"><code>CVE-2026-121758.patch</code></a></td>
+<td><a href="cve/CVE-2026-121758.html">CVE-2026-121758</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu glibc 2.35-0ubuntu3.19 (USN-9730-1), debian/patches/CVE-2026-121758.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/CVE-2026-124024.patch"><code>CVE-2026-124024.patch</code></a></td>
+<td><a href="cve/CVE-2026-124024.html">CVE-2026-124024</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu glibc 2.35-0ubuntu3.19 (USN-9730-1), debian/patches/CVE-2026-124024.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/CVE-2026-126765.patch"><code>CVE-2026-126765.patch</code></a></td>
+<td><a href="cve/CVE-2026-126765.html">CVE-2026-126765</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu glibc 2.35-0ubuntu3.19 (USN-9730-1), debian/patches/CVE-2026-126765.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/CVE-2026-136270.patch"><code>CVE-2026-136270.patch</code></a></td>
+<td><a href="cve/CVE-2026-136270.html">CVE-2026-136270</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu glibc 2.35-0ubuntu3.19 (USN-9730-1), debian/patches/CVE-2026-136270-2.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z01-CVE-2025-15281.patch"><code>z01-CVE-2025-15281.patch</code></a></td>
+<td><a href="cve/CVE-2025-15281.html">CVE-2025-15281</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=28eb5caf89">upstream release/2.31/master commit 28eb5caf89 (via Debian bullseye ELTS glibc 2.31-13+deb11u14 git-updates.diff)</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z02-CVE-2025-8058.patch"><code>z02-CVE-2025-8058.patch</code></a></td>
+<td><a href="cve/CVE-2025-8058.html">CVE-2025-8058</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=6fa61e5997cca8c92e7ea9816341ecb63f8623e3">backport</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z03-CVE-2026-0861.patch"><code>z03-CVE-2026-0861.patch</code></a></td>
+<td><a href="cve/CVE-2026-0861.html">CVE-2026-0861</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=f18446d7b4">upstream release/2.31/master commit f18446d7b4 (via Debian bullseye ELTS glibc 2.31-13+deb11u14 git-updates.diff)</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z04-CVE-2026-0915.patch"><code>z04-CVE-2026-0915.patch</code></a></td>
+<td><a href="cve/CVE-2026-0915.html">CVE-2026-0915</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=1bc1832cfc74c2a601220969f36e789a5e9f0ebe">upstream</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z05-CVE-2026-4046.patch"><code>z05-CVE-2026-4046.patch</code></a></td>
+<td><a href="cve/CVE-2026-4046.html">CVE-2026-4046</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=7abd383d439dc348419a9fd526d42ea4591e8aaf">upstream</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z06-CVE-2026-5450.patch"><code>z06-CVE-2026-5450.patch</code></a></td>
+<td><a href="cve/CVE-2026-5450.html">CVE-2026-5450</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-5450.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z07-CVE-2026-5928.patch"><code>z07-CVE-2026-5928.patch</code></a></td>
+<td><a href="cve/CVE-2026-5928.html">CVE-2026-5928</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-5928.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z08-CVE-2026-6238-pre1.patch"><code>z08-CVE-2026-6238-pre1.patch</code></a></td>
+<td><a href="cve/CVE-2026-6238.html">CVE-2026-6238</a> (prerequisite 1)</td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-6238-pre1.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z09-CVE-2026-6238-pre2.patch"><code>z09-CVE-2026-6238-pre2.patch</code></a></td>
+<td><a href="cve/CVE-2026-6238.html">CVE-2026-6238</a> (prerequisite 2)</td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-6238-pre2.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z10-CVE-2026-6238-pre3.patch"><code>z10-CVE-2026-6238-pre3.patch</code></a></td>
+<td><a href="cve/CVE-2026-6238.html">CVE-2026-6238</a> (prerequisite 3)</td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-6238-pre3.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z11-CVE-2026-6238-pre4.patch"><code>z11-CVE-2026-6238-pre4.patch</code></a></td>
+<td><a href="cve/CVE-2026-6238.html">CVE-2026-6238</a> (prerequisite 4)</td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-6238-pre4.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z12-CVE-2026-5435.patch"><code>z12-CVE-2026-5435.patch</code></a></td>
+<td><a href="cve/CVE-2026-5435.html">CVE-2026-5435</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-5435.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z13-CVE-2026-6238-1.patch"><code>z13-CVE-2026-6238-1.patch</code></a></td>
+<td><a href="cve/CVE-2026-6238.html">CVE-2026-6238</a> (part 1)</td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-6238-1.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z14-CVE-2026-19542.patch"><code>z14-CVE-2026-19542.patch</code></a></td>
+<td><a href="cve/CVE-2026-19542.html">CVE-2026-19542</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-19542.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z15-CVE-2026-6368.patch"><code>z15-CVE-2026-6368.patch</code></a></td>
+<td><a href="cve/CVE-2026-6368.html">CVE-2026-6368</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-6368.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z16-CVE-2026-6791.patch"><code>z16-CVE-2026-6791.patch</code></a></td>
+<td><a href="cve/CVE-2026-6791.html">CVE-2026-6791</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-6791.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z17-CVE-2026-77117-1.patch"><code>z17-CVE-2026-77117-1.patch</code></a></td>
+<td><a href="cve/CVE-2026-77117.html">CVE-2026-77117</a> (part 1)</td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-77117-1.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z18-CVE-2026-80489.patch"><code>z18-CVE-2026-80489.patch</code></a></td>
+<td><a href="cve/CVE-2026-80489.html">CVE-2026-80489</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-80489.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z19-CVE-2026-18374.patch"><code>z19-CVE-2026-18374.patch</code></a></td>
+<td><a href="cve/CVE-2026-18374.html">CVE-2026-18374</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-18374.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z20-CVE-2026-8674.patch"><code>z20-CVE-2026-8674.patch</code></a></td>
+<td><a href="cve/CVE-2026-8674.html">CVE-2026-8674</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-8674.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z21-CVE-2026-86805_95818.patch"><code>z21-CVE-2026-86805_95818.patch</code></a></td>
+<td><a href="cve/CVE-2026-86805.html">CVE-2026-86805</a>, CVE-2026-95818</td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-86805_95818.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z22-CVE-2026-97399.patch"><code>z22-CVE-2026-97399.patch</code></a></td>
+<td><a href="cve/CVE-2026-97399.html">CVE-2026-97399</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-97399.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z23-CVE-2026-84243.patch"><code>z23-CVE-2026-84243.patch</code></a></td>
+<td><a href="cve/CVE-2026-84243.html">CVE-2026-84243</a></td>
+<td><a href="https://launchpad.net/ubuntu/+source/glibc/2.35-0ubuntu3.19">Ubuntu jammy glibc 2.35-0ubuntu3.19, debian/patches/CVE-2026-84243.patch</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z24-CVE-2026-121757.patch"><code>z24-CVE-2026-121757.patch</code></a></td>
+<td><a href="cve/CVE-2026-121757.html">CVE-2026-121757</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=cc68b2840b">upstream release/2.41/master commit cc68b2840b</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z25-CVE-2026-122054.patch"><code>z25-CVE-2026-122054.patch</code></a></td>
+<td><a href="cve/CVE-2026-122054.html">CVE-2026-122054</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=c580e6466d6da8262820cdbad19f32c5546226cf">upstream commit c580e6466d (glibc 2.32)</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z26-CVE-2026-89092.patch"><code>z26-CVE-2026-89092.patch</code></a></td>
+<td><a href="cve/CVE-2026-89092.html">CVE-2026-89092</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=fa3ea03623">upstream release/2.41/master commit fa3ea03623</a></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z27-regex-bz34949.patch"><code>z27-regex-bz34949.patch</code></a></td>
+<td>regex bz34949</td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=e60a3aa4dc7ca30ce621e2898a2eb16630405419">upstream master commit e60a3aa4dc</a></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/macskas/glibc-ubuntu-legacy/blob/main/focal/patches/z28-CVE-2026-146838.patch"><code>z28-CVE-2026-146838.patch</code></a></td>
+<td><a href="cve/CVE-2026-146838.html">CVE-2026-146838</a></td>
+<td><a href="https://sourceware.org/git/?p=glibc.git;a=commit;h=622b721b2376ca512bcc4e671c26f1de9555d9a8">upstream</a> (GLIBC-SA-2026-0036)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Download: <a href="https://github.com/macskas/glibc-ubuntu-legacy/releases?q=focal">focal releases</a>. Install: <a href="install.html">install steps</a>.</p>
+
+</main>
+<footer>glibc-ubuntu-legacy · not affiliated with Canonical or the glibc project · source: <a href="https://github.com/macskas/glibc-ubuntu-legacy">https://github.com/macskas/glibc-ubuntu-legacy</a> · updated 2026-12-12</footer>
+</body>
+</html>

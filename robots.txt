@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://macskas.github.io/glibc-ubuntu-legacy/sitemap.xml
